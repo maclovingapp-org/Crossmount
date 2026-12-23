@@ -1,0 +1,663 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		12836773900AB37ED7131DB8 /* FSKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C9730E58A48929B19D73D9FE /* FSKit.framework */; };
+		195DE2D36E6887FE1D0D94AC /* MaclovingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 992229518D0D4E99E4C2877E /* MaclovingKit */; };
+		36EBE3B682AB6BE847CD0883 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D32AFEEE9C74ACE3ED6542D0 /* Theme.swift */; };
+		3ED401B3A64DFED4217EAA65 /* DiskMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3DA82AFB46E668E351E259A /* DiskMonitor.swift */; };
+		3FF56D4B3EE81570F8DFD7E3 /* DisksWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8951BD98D2CF57FF76AD80BB /* DisksWindow.swift */; };
+		469347493660D838EE1BC0A1 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33C88D6BCDB23B1FC51C458D /* SettingsView.swift */; };
+		6C07B884942EA784180A33A4 /* Onboarding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DCC0386871EF91D4489E611 /* Onboarding.swift */; };
+		7812FD70E6C7ABE6B88469AB /* DiskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D33C2E27D154629294661BC3 /* DiskRow.swift */; };
+		7A89416AB1C1712E5A722188 /* CrossmountVolume.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AEFA92AD0324E5429CFA599 /* CrossmountVolume.swift */; };
+		82FAD0E078C7544498F54616 /* CrossmountFS.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = 3EAEC2FF0C26317E3EADB2E6 /* CrossmountFS.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		8ADA5A3867DDF8331495717F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A28704F0196D3E2DB243A810 /* AppDelegate.swift */; };
+		8BC0E658D87AF8AA06D47C70 /* MenuBarMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CBF217D1D25717B5B60048F /* MenuBarMenu.swift */; };
+		9BCFB9ACC6BEDB09AAE38B45 /* SystemTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AF5B17348AACC3DBC927DC3 /* SystemTools.swift */; };
+		AB0C64D4744B8282D687EA1C /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93779D5647CFA2D10D1598AB /* Support.swift */; };
+		BC6B8913FBD101B3E063AA5B /* CrossmountCore in Frameworks */ = {isa = PBXBuildFile; productRef = 11D37840A981A23C12B64AF3 /* CrossmountCore */; };
+		CB77F4B92AB7EF9D567F0C01 /* CrossmountFileSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2941472ED2707A4D522E952F /* CrossmountFileSystem.swift */; };
+		DF94C6BD6246CD428FF76A0F /* BlockDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF6D83240A86BDADB24F0CC /* BlockDevice.swift */; };
+		DFCDAAF4D9C6A28721E6C8ED /* SnapshotWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39F91FC87F98FE7C8852D1A /* SnapshotWriter.swift */; };
+		E0B52F28EBD89E7FFFE8E9D9 /* HealthReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF981A4A49F609B5C1856976 /* HealthReportSheet.swift */; };
+		EDAD04301EAB75FECA8012A6 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 137ADD3CC96CC68B802A42FC /* AppIcon.icon */; };
+		F2E6FB92F469472FFD448F67 /* CrossmountApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5525D0E93CBD6DD2C1620BF /* CrossmountApp.swift */; };
+		F30990FB80A25AA9B24ED291 /* MaclovingOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = 144682DD5EC0966EBB725796 /* MaclovingOnboarding */; };
+		FC00A6756F90138B1F2406DD /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FFA901D34A40E10C60007F4 /* AppModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1462CBEA294E679472065523 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9E88E32BB295CEB63E4F98A3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 657C1D58F378CE9C71ECA3BC;
+			remoteInfo = CrossmountFS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C95319D414897BD27A72F7E6 /* Embed ExtensionKit Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
+			dstSubfolderSpec = 16;
+			files = (
+				82FAD0E078C7544498F54616 /* CrossmountFS.appex in Embed ExtensionKit Extensions */,
+			);
+			name = "Embed ExtensionKit Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		137ADD3CC96CC68B802A42FC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		2941472ED2707A4D522E952F /* CrossmountFileSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossmountFileSystem.swift; sourceTree = "<group>"; };
+		2B64B74910AEE570CF5E14AC /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		2DCC0386871EF91D4489E611 /* Onboarding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Onboarding.swift; sourceTree = "<group>"; };
+		33C88D6BCDB23B1FC51C458D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		3EAEC2FF0C26317E3EADB2E6 /* CrossmountFS.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.extensionkit-extension"; includeInIndex = 0; path = CrossmountFS.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5AEFA92AD0324E5429CFA599 /* CrossmountVolume.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossmountVolume.swift; sourceTree = "<group>"; };
+		5AF5B17348AACC3DBC927DC3 /* SystemTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemTools.swift; sourceTree = "<group>"; };
+		5CBF217D1D25717B5B60048F /* MenuBarMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarMenu.swift; sourceTree = "<group>"; };
+		7FFA901D34A40E10C60007F4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		8951BD98D2CF57FF76AD80BB /* DisksWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisksWindow.swift; sourceTree = "<group>"; };
+		93779D5647CFA2D10D1598AB /* Support.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Support.swift; sourceTree = "<group>"; };
+		93E4B2DA1B335B41C0E40BD5 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		9FF6D83240A86BDADB24F0CC /* BlockDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockDevice.swift; sourceTree = "<group>"; };
+		A28704F0196D3E2DB243A810 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		B5525D0E93CBD6DD2C1620BF /* CrossmountApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrossmountApp.swift; sourceTree = "<group>"; };
+		C9730E58A48929B19D73D9FE /* FSKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FSKit.framework; path = System/Library/Frameworks/FSKit.framework; sourceTree = SDKROOT; };
+		D32AFEEE9C74ACE3ED6542D0 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		D33C2E27D154629294661BC3 /* DiskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskRow.swift; sourceTree = "<group>"; };
+		D7984FF8E0C0190C875ABEC4 /* Crossmount.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Crossmount.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E39F91FC87F98FE7C8852D1A /* SnapshotWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotWriter.swift; sourceTree = "<group>"; };
+		E3DA82AFB46E668E351E259A /* DiskMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiskMonitor.swift; sourceTree = "<group>"; };
+		EDB74AB5B6935D3C904993CF /* CrossmountCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CrossmountCore; path = Packages/CrossmountCore; sourceTree = SOURCE_ROOT; };
+		FF981A4A49F609B5C1856976 /* HealthReportSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthReportSheet.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7CE136208D5695E74238FCDE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC6B8913FBD101B3E063AA5B /* CrossmountCore in Frameworks */,
+				195DE2D36E6887FE1D0D94AC /* MaclovingKit in Frameworks */,
+				F30990FB80A25AA9B24ED291 /* MaclovingOnboarding in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9DFC5FCFC0D578D1765D07A7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				12836773900AB37ED7131DB8 /* FSKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		58CB669259A5FC7ADCF1B402 /* Crossmount */ = {
+			isa = PBXGroup;
+			children = (
+				AF31CF45186FF062B7AB8A3D /* App */,
+				AA77FB007A48F0C2591C3727 /* Design */,
+				C0217F7A79BC1E922F6C6863 /* Resources */,
+				B8049E27A88E0C2C118E2716 /* Services */,
+				949242003C77D31B632969A9 /* Views */,
+			);
+			path = Crossmount;
+			sourceTree = "<group>";
+		};
+		741ACF64ADCB7625E6D3D346 = {
+			isa = PBXGroup;
+			children = (
+				BA81BFE2FF21A1154A570FE4 /* Config */,
+				58CB669259A5FC7ADCF1B402 /* Crossmount */,
+				8311FBECDA19E9936A653032 /* FSModule */,
+				A1FEEBE7DB6EDE902DD7ECC1 /* Packages */,
+				AD9703161EF1F7062FA1F91C /* Frameworks */,
+				C6BF359B355249FCC7E7879D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7F1CDCF8964B7BB41E9B9ABE /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				9FF6D83240A86BDADB24F0CC /* BlockDevice.swift */,
+				2941472ED2707A4D522E952F /* CrossmountFileSystem.swift */,
+				5AEFA92AD0324E5429CFA599 /* CrossmountVolume.swift */,
+				93779D5647CFA2D10D1598AB /* Support.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		8311FBECDA19E9936A653032 /* FSModule */ = {
+			isa = PBXGroup;
+			children = (
+				7F1CDCF8964B7BB41E9B9ABE /* Extension */,
+			);
+			path = FSModule;
+			sourceTree = "<group>";
+		};
+		949242003C77D31B632969A9 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D33C2E27D154629294661BC3 /* DiskRow.swift */,
+				8951BD98D2CF57FF76AD80BB /* DisksWindow.swift */,
+				FF981A4A49F609B5C1856976 /* HealthReportSheet.swift */,
+				5CBF217D1D25717B5B60048F /* MenuBarMenu.swift */,
+				33C88D6BCDB23B1FC51C458D /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A1FEEBE7DB6EDE902DD7ECC1 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				EDB74AB5B6935D3C904993CF /* CrossmountCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		AA77FB007A48F0C2591C3727 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				D32AFEEE9C74ACE3ED6542D0 /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		AD9703161EF1F7062FA1F91C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C9730E58A48929B19D73D9FE /* FSKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AF31CF45186FF062B7AB8A3D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A28704F0196D3E2DB243A810 /* AppDelegate.swift */,
+				7FFA901D34A40E10C60007F4 /* AppModel.swift */,
+				B5525D0E93CBD6DD2C1620BF /* CrossmountApp.swift */,
+				2DCC0386871EF91D4489E611 /* Onboarding.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		B8049E27A88E0C2C118E2716 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				E3DA82AFB46E668E351E259A /* DiskMonitor.swift */,
+				E39F91FC87F98FE7C8852D1A /* SnapshotWriter.swift */,
+				5AF5B17348AACC3DBC927DC3 /* SystemTools.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		BA81BFE2FF21A1154A570FE4 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				2B64B74910AEE570CF5E14AC /* Debug.xcconfig */,
+				93E4B2DA1B335B41C0E40BD5 /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		C0217F7A79BC1E922F6C6863 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				137ADD3CC96CC68B802A42FC /* AppIcon.icon */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C6BF359B355249FCC7E7879D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D7984FF8E0C0190C875ABEC4 /* Crossmount.app */,
+				3EAEC2FF0C26317E3EADB2E6 /* CrossmountFS.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1413E6E29B8D2F3B0DAD60E9 /* Crossmount */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C559924EFC3A6F631E41AE1 /* Build configuration list for PBXNativeTarget "Crossmount" */;
+			buildPhases = (
+				EAC0944257342A41F34DED39 /* Sources */,
+				7EFACC2B072B70D2E8B800D3 /* Resources */,
+				7CE136208D5695E74238FCDE /* Frameworks */,
+				C95319D414897BD27A72F7E6 /* Embed ExtensionKit Extensions */,
+				B98D627E26EB169459E2D8F9 /* Thin Sparkle to Apple silicon */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E9BF2993A6731DD326CD0B08 /* PBXTargetDependency */,
+			);
+			name = Crossmount;
+			packageProductDependencies = (
+				11D37840A981A23C12B64AF3 /* CrossmountCore */,
+				992229518D0D4E99E4C2877E /* MaclovingKit */,
+				144682DD5EC0966EBB725796 /* MaclovingOnboarding */,
+			);
+			productName = Crossmount;
+			productReference = D7984FF8E0C0190C875ABEC4 /* Crossmount.app */;
+			productType = "com.apple.product-type.application";
+		};
+		657C1D58F378CE9C71ECA3BC /* CrossmountFS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 524A71A1617A15F8D4ECF78E /* Build configuration list for PBXNativeTarget "CrossmountFS" */;
+			buildPhases = (
+				8EB8933C042E49C574606920 /* Build the GPL file system core (CMake) */,
+				E5C46D81D6CA9CA046A6B6F9 /* Sources */,
+				9DFC5FCFC0D578D1765D07A7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CrossmountFS;
+			packageProductDependencies = (
+			);
+			productName = CrossmountFS;
+			productReference = 3EAEC2FF0C26317E3EADB2E6 /* CrossmountFS.appex */;
+			productType = "com.apple.product-type.extensionkit-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9E88E32BB295CEB63E4F98A3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1413E6E29B8D2F3B0DAD60E9 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					657C1D58F378CE9C71ECA3BC = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2CFAED43F75B9C40B62AE3F8 /* Build configuration list for PBXProject "Crossmount" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 741ACF64ADCB7625E6D3D346;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AF057627650E62248D7B73D0 /* XCRemoteSwiftPackageReference "macloving-kit" */,
+				908BF5ADA261B7F1D3D598BB /* XCLocalSwiftPackageReference "Packages/CrossmountCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C6BF359B355249FCC7E7879D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1413E6E29B8D2F3B0DAD60E9 /* Crossmount */,
+				657C1D58F378CE9C71ECA3BC /* CrossmountFS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7EFACC2B072B70D2E8B800D3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EDAD04301EAB75FECA8012A6 /* AppIcon.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		8EB8933C042E49C574606920 /* Build the GPL file system core (CMake) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Build the GPL file system core (CMake)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(CMFS_OUT)/libcmfs_all.a",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/script/build-core.sh\" \"$CMFS_OUT\" \"$CMFS_BUILD_TYPE\"";
+		};
+		B98D627E26EB169459E2D8F9 /* Thin Sparkle to Apple silicon */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Thin Sparkle to Apple silicon";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Crossmount is Apple silicon only, but Sparkle's Swift package ships a Universal framework.\n# Remove the Intel slices and re-sign, innermost code first, keeping each part's entitlements.\nset -euo pipefail\n# Release only: thinning in place invalidates Debug's precompiled Sparkle module on the next build.\n[ \"$CONFIGURATION\" = \"Release\" ] || exit 0\nFW=\"$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/Sparkle.framework\"\n[ -d \"$FW\" ] || exit 0\nV=\"$FW/Versions/B\"\nparts=(\"$V/XPCServices/Installer.xpc\" \"$V/XPCServices/Downloader.xpc\" \"$V/Autoupdate\" \"$V/Updater.app\" \"$FW\")\nfor f in $(find \"$V\" -type f -perm +111); do\n  if lipo -archs \"$f\" 2>/dev/null | grep -q x86_64; then lipo -remove x86_64 \"$f\" -output \"$f\"; fi\ndone\nfor p in \"${parts[@]}\"; do\n  [ -e \"$p\" ] || continue\n  codesign --force --options runtime ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=entitlements,requirements,flags \\\n    --sign \"${EXPANDED_CODE_SIGN_IDENTITY:--}\" \"$p\"\ndone\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E5C46D81D6CA9CA046A6B6F9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF94C6BD6246CD428FF76A0F /* BlockDevice.swift in Sources */,
+				CB77F4B92AB7EF9D567F0C01 /* CrossmountFileSystem.swift in Sources */,
+				7A89416AB1C1712E5A722188 /* CrossmountVolume.swift in Sources */,
+				AB0C64D4744B8282D687EA1C /* Support.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EAC0944257342A41F34DED39 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8ADA5A3867DDF8331495717F /* AppDelegate.swift in Sources */,
+				FC00A6756F90138B1F2406DD /* AppModel.swift in Sources */,
+				F2E6FB92F469472FFD448F67 /* CrossmountApp.swift in Sources */,
+				3ED401B3A64DFED4217EAA65 /* DiskMonitor.swift in Sources */,
+				7812FD70E6C7ABE6B88469AB /* DiskRow.swift in Sources */,
+				3FF56D4B3EE81570F8DFD7E3 /* DisksWindow.swift in Sources */,
+				E0B52F28EBD89E7FFFE8E9D9 /* HealthReportSheet.swift in Sources */,
+				8BC0E658D87AF8AA06D47C70 /* MenuBarMenu.swift in Sources */,
+				6C07B884942EA784180A33A4 /* Onboarding.swift in Sources */,
+				469347493660D838EE1BC0A1 /* SettingsView.swift in Sources */,
+				DFCDAAF4D9C6A28721E6C8ED /* SnapshotWriter.swift in Sources */,
+				9BCFB9ACC6BEDB09AAE38B45 /* SystemTools.swift in Sources */,
+				36EBE3B682AB6BE847CD0883 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E9BF2993A6731DD326CD0B08 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 657C1D58F378CE9C71ECA3BC /* CrossmountFS */;
+			targetProxy = 1462CBEA294E679472065523 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02A21462D53AD2D5EFB17872 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CMFS_OUT = "$(PROJECT_TEMP_DIR)/cmfs-$(CMFS_BUILD_TYPE)";
+				CODE_SIGN_ENTITLEMENTS = FSModule/Extension/CrossmountFS.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/FSModule/Core/include";
+				INFOPLIST_FILE = FSModule/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) $(CMFS_OUT)/libcmfs_all.a";
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.crossmount.filesystem;
+				PRODUCT_NAME = CrossmountFS;
+				SKIP_INSTALL = YES;
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/FSModule/Core/include";
+			};
+			name = Debug;
+		};
+		109157A418F3A924AA267103 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 93E4B2DA1B335B41C0E40BD5 /* Release.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		5806475C18FC85A62B838443 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Crossmount.entitlements;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.crossmount;
+				PRODUCT_NAME = Crossmount;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Release;
+		};
+		6881BCDBDF65C78F97F3EF3D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2B64B74910AEE570CF5E14AC /* Debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		827B515D1669220A7C1FC7D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CMFS_OUT = "$(PROJECT_TEMP_DIR)/cmfs-$(CMFS_BUILD_TYPE)";
+				CODE_SIGN_ENTITLEMENTS = FSModule/Extension/CrossmountFS.entitlements;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/FSModule/Core/include";
+				INFOPLIST_FILE = FSModule/Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = "$(inherited) $(CMFS_OUT)/libcmfs_all.a";
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.crossmount.filesystem;
+				PRODUCT_NAME = CrossmountFS;
+				SKIP_INSTALL = YES;
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/FSModule/Core/include";
+			};
+			name = Release;
+		};
+		B07349D3965F65F1AD1BE02A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Crossmount.entitlements;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.crossmount;
+				PRODUCT_NAME = Crossmount;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C559924EFC3A6F631E41AE1 /* Build configuration list for PBXNativeTarget "Crossmount" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B07349D3965F65F1AD1BE02A /* Debug */,
+				5806475C18FC85A62B838443 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2CFAED43F75B9C40B62AE3F8 /* Build configuration list for PBXProject "Crossmount" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6881BCDBDF65C78F97F3EF3D /* Debug */,
+				109157A418F3A924AA267103 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		524A71A1617A15F8D4ECF78E /* Build configuration list for PBXNativeTarget "CrossmountFS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02A21462D53AD2D5EFB17872 /* Debug */,
+				827B515D1669220A7C1FC7D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		908BF5ADA261B7F1D3D598BB /* XCLocalSwiftPackageReference "Packages/CrossmountCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CrossmountCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AF057627650E62248D7B73D0 /* XCRemoteSwiftPackageReference "macloving-kit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		11D37840A981A23C12B64AF3 /* CrossmountCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CrossmountCore;
+		};
+		144682DD5EC0966EBB725796 /* MaclovingOnboarding */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AF057627650E62248D7B73D0 /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			productName = MaclovingOnboarding;
+		};
+		992229518D0D4E99E4C2877E /* MaclovingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AF057627650E62248D7B73D0 /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			productName = MaclovingKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 9E88E32BB295CEB63E4F98A3 /* Project object */;
+}

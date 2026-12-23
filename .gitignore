@@ -1,0 +1,10 @@
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.dmg
+*.img
+*.sparseimage
+/FSModule/Tests/work/
+graphify-out/

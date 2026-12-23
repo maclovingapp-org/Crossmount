@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  Crossmount is not sandboxed: it runs /sbin/mount -F and /sbin/fsck_fskit and asks Disk
+  Arbitration to unmount and eject disks, none of which a sandboxed app may do. The only
+  entitlement is the App Group it shares with its file system extension (status files and the
+  list of disks to mount read-write). See docs/Permissions.md.
+-->
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.macloving.crossmount</string>
+	</array>
+</dict>
+</plist>

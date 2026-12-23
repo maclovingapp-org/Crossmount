@@ -1,0 +1,57 @@
+{
+  "fill" : { "solid" : "extended-srgb:0.17300,0.18800,0.21200,1.00000" },
+  "fill-specializations" : [
+    { "appearance" : "dark", "value" : { "solid" : "extended-srgb:0.10600,0.11800,0.13300,1.00000" } }
+  ],
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "fill-specializations" : [
+            { "value" : { "solid" : "extended-srgb:0.94100,0.70600,0.16100,1.00000" } },
+            { "appearance" : "dark", "value" : { "solid" : "extended-srgb:0.94100,0.70600,0.16100,1.00000" } }
+          ],
+          "glass" : false,
+          "image-name" : "linux.png",
+          "name" : "linux",
+          "opacity" : 1.0
+        },
+        {
+          "fill-specializations" : [
+            { "value" : { "solid" : "extended-srgb:0.22000,0.54900,0.89400,1.00000" } },
+            { "appearance" : "dark", "value" : { "solid" : "extended-srgb:0.29000,0.59200,0.91800,1.00000" } }
+          ],
+          "glass" : false,
+          "image-name" : "windows.png",
+          "name" : "windows",
+          "opacity" : 1.0
+        },
+        {
+          "fill-specializations" : [
+            { "value" : { "solid" : "extended-srgb:1.00000,1.00000,1.00000,1.00000" } },
+            { "appearance" : "dark", "value" : { "solid" : "extended-srgb:0.95300,0.94900,0.93300,1.00000" } }
+          ],
+          "glass" : false,
+          "image-name" : "ring-fill.png",
+          "name" : "ring-fill",
+          "opacity" : 1.0
+        },
+        {
+          "fill-specializations" : [
+            { "value" : { "solid" : "extended-srgb:0.07100,0.07800,0.09000,1.00000" } },
+            { "appearance" : "dark", "value" : { "solid" : "extended-srgb:0.07100,0.07800,0.09000,1.00000" } }
+          ],
+          "glass" : false,
+          "image-name" : "ring.png",
+          "name" : "ring",
+          "opacity" : 1.0
+        }
+      ],
+      "shadow" : { "kind" : "neutral", "opacity" : 0.3 },
+      "translucency" : { "enabled" : false, "value" : 0 }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : [ "macOS" ]
+  }
+}

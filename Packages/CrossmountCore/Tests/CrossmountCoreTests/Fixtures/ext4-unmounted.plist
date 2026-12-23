@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>DABusName</key>
+	<string>XHC1</string>
+	<key>DADeviceInternal</key>
+	<false/>
+	<key>DADeviceModel</key>
+	<string>SD/MMC</string>
+	<key>DADeviceProtocol</key>
+	<string>USB</string>
+	<key>DADeviceVendor</key>
+	<string>Generic</string>
+	<key>DAMediaBSDName</key>
+	<string>disk6s2</string>
+	<key>DAMediaBlockSize</key>
+	<integer>512</integer>
+	<key>DAMediaContent</key>
+	<string>0FC63DAF-8483-4772-8E79-3D69D8477DE4</string>
+	<key>DAMediaEjectable</key>
+	<true/>
+	<key>DAMediaKind</key>
+	<string>IOMedia</string>
+	<key>DAMediaLeaf</key>
+	<true/>
+	<key>DAMediaName</key>
+	<string>Linux filesystem</string>
+	<key>DAMediaPath</key>
+	<string>IODeviceTree:/arm-io/usb/SD@1/disk6s2</string>
+	<key>DAMediaRemovable</key>
+	<false/>
+	<key>DAMediaSize</key>
+	<integer>63864569856</integer>
+	<key>DAMediaUUID</key>
+	<string>9B7C4E2A-1D3F-4A6B-8E5C-7F0A1B2C3D4E</string>
+	<key>DAMediaWhole</key>
+	<false/>
+	<key>DAMediaWritable</key>
+	<true/>
+	<key>DAVolumeMountable</key>
+	<false/>
+	<key>DAVolumeNetwork</key>
+	<false/>
+</dict>
+</plist>

@@ -1,0 +1,25 @@
+// Shared build settings for every configuration and target.
+#include "Version.xcconfig"
+
+MACOSX_DEPLOYMENT_TARGET = 26.0
+SDKROOT = macosx
+
+// Apple silicon only.
+ARCHS = arm64
+EXCLUDED_ARCHS = x86_64
+
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY = YES
+
+// Automatic signing with the Macloving team (Developer ID for releases, Apple Development locally).
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+ENABLE_HARDENED_RUNTIME = YES
+
+DEAD_CODE_STRIPPING = YES
+ENABLE_MODULE_VERIFIER = NO
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+GENERATE_INFOPLIST_FILE = NO
+COMBINE_HIDPI_IMAGES = YES
+CLANG_ENABLE_OBJC_ARC = YES

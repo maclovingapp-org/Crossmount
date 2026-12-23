@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>DABusName</key>
+	<string>XHC1</string>
+	<key>DADeviceInternal</key>
+	<true/>
+	<key>DADeviceProtocol</key>
+	<string>USB</string>
+	<key>DAMediaBSDName</key>
+	<string>disk3s5</string>
+	<key>DAMediaBlockSize</key>
+	<integer>512</integer>
+	<key>DAMediaContent</key>
+	<string>41504653-0000-11AA-AA11-00306543ECAC</string>
+	<key>DAMediaEjectable</key>
+	<true/>
+	<key>DAMediaKind</key>
+	<string>IOMedia</string>
+	<key>DAMediaLeaf</key>
+	<true/>
+	<key>DAMediaRemovable</key>
+	<false/>
+	<key>DAMediaSize</key>
+	<integer>994662584320</integer>
+	<key>DAMediaWhole</key>
+	<false/>
+	<key>DAMediaWritable</key>
+	<true/>
+	<key>DAVolumeKind</key>
+	<string>apfs</string>
+	<key>DAVolumeName</key>
+	<string>Data</string>
+	<key>DAVolumeNetwork</key>
+	<false/>
+	<key>DAVolumePath</key>
+	<string>/System/Volumes/Data</string>
+</dict>
+</plist>

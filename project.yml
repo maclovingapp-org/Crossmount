@@ -1,0 +1,135 @@
+# XcodeGen definition: the source of truth for Crossmount.xcodeproj. Regenerate with `xcodegen generate`.
+#
+# Two products, kept strictly apart (owner's licence decision, 13 Nov 2026):
+#   Crossmount     the app (GPL-3.0). Never links FSModule code. Talks to disks through macOS:
+#                  Disk Arbitration, /sbin/mount -F, /sbin/fsck_fskit.
+#   CrossmountFS   the FSKit file system extension (GPL-2.0-or-later, FSModule/). Links the GPL
+#                  core (ntfs-3g, lwext4) built by CMake. Embedded in the app bundle as an
+#                  ExtensionKit extension, which is how macOS finds FSKit modules.
+name: Crossmount
+options:
+  bundleIdPrefix: com.macloving
+  deploymentTarget:
+    macOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  defaultConfig: Release
+configs:
+  Debug: debug
+  Release: release
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+packages:
+  CrossmountCore:
+    path: Packages/CrossmountCore
+  # Local checkout (0.6.0), as the other Macloving apps of 13 Nov 2026 reference it: the private
+  # GitHub repository is not reachable from this Mac's GitHub account.
+  MaclovingKit:
+    url: https://github.com/maclovingapp-org/macloving-kit
+    from: 1.0.0
+    group: Packages
+targets:
+  Crossmount:
+    type: application
+    platform: macOS
+    sources:
+      - path: Crossmount
+        excludes:
+          - "Resources/AppIcon.icon"
+          - "Resources/AppIcon.icon/**"
+      - path: Crossmount/Resources/AppIcon.icon
+        type: file
+        buildPhase: resources
+    dependencies:
+      - package: CrossmountCore
+      - package: MaclovingKit
+        product: MaclovingKit
+      - package: MaclovingKit
+        product: MaclovingOnboarding
+      - target: CrossmountFS
+        embed: true
+        codeSign: true
+    settings:
+      base:
+        PRODUCT_NAME: Crossmount
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.crossmount
+        INFOPLIST_FILE: Config/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/Crossmount.entitlements
+        ENABLE_APP_SANDBOX: NO
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        # The Sparkle thinning phase rewrites the embedded framework.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    postBuildScripts:
+      - name: Thin Sparkle to Apple silicon
+        basedOnDependencyAnalysis: false
+        script: |
+          # Crossmount is Apple silicon only, but Sparkle's Swift package ships a Universal framework.
+          # Remove the Intel slices and re-sign, innermost code first, keeping each part's entitlements.
+          set -euo pipefail
+          # Release only: thinning in place invalidates Debug's precompiled Sparkle module on the next build.
+          [ "$CONFIGURATION" = "Release" ] || exit 0
+          FW="$TARGET_BUILD_DIR/$FRAMEWORKS_FOLDER_PATH/Sparkle.framework"
+          [ -d "$FW" ] || exit 0
+          V="$FW/Versions/B"
+          parts=("$V/XPCServices/Installer.xpc" "$V/XPCServices/Downloader.xpc" "$V/Autoupdate" "$V/Updater.app" "$FW")
+          for f in $(find "$V" -type f -perm +111); do
+            if lipo -archs "$f" 2>/dev/null | grep -q x86_64; then lipo -remove x86_64 "$f" -output "$f"; fi
+          done
+          for p in "${parts[@]}"; do
+            [ -e "$p" ] || continue
+            codesign --force --options runtime ${OTHER_CODE_SIGN_FLAGS:-} --preserve-metadata=entitlements,requirements,flags \
+              --sign "${EXPANDED_CODE_SIGN_IDENTITY:--}" "$p"
+          done
+
+  CrossmountFS:
+    type: extensionkit-extension
+    platform: macOS
+    sources:
+      - path: FSModule/Extension
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+    dependencies:
+      - sdk: FSKit.framework
+    settings:
+      base:
+        PRODUCT_NAME: CrossmountFS
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.crossmount.filesystem
+        INFOPLIST_FILE: FSModule/Extension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FSModule/Extension/CrossmountFS.entitlements
+        ENABLE_APP_SANDBOX: YES
+        SKIP_INSTALL: YES
+        SWIFT_INCLUDE_PATHS: $(SRCROOT)/FSModule/Core/include
+        HEADER_SEARCH_PATHS: $(SRCROOT)/FSModule/Core/include
+        CMFS_OUT: $(PROJECT_TEMP_DIR)/cmfs-$(CMFS_BUILD_TYPE)
+        OTHER_LDFLAGS: $(inherited) $(CMFS_OUT)/libcmfs_all.a
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    preBuildScripts:
+      - name: Build the GPL file system core (CMake)
+        basedOnDependencyAnalysis: false
+        script: '"$SRCROOT/script/build-core.sh" "$CMFS_OUT" "$CMFS_BUILD_TYPE"'
+        outputFiles:
+          - $(CMFS_OUT)/libcmfs_all.a
+
+schemes:
+  Crossmount:
+    build:
+      targets:
+        Crossmount: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - package: CrossmountCore/CrossmountCoreTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

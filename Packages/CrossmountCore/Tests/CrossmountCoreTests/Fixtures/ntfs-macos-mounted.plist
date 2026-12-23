@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>DABusName</key>
+	<string>XHC1</string>
+	<key>DADeviceInternal</key>
+	<false/>
+	<key>DADeviceModel</key>
+	<string>PSSD T7</string>
+	<key>DADeviceProtocol</key>
+	<string>USB</string>
+	<key>DADeviceVendor</key>
+	<string>Samsung</string>
+	<key>DAMediaBSDName</key>
+	<string>disk4s2</string>
+	<key>DAMediaBlockSize</key>
+	<integer>512</integer>
+	<key>DAMediaContent</key>
+	<string>EBD0A0A2-B9E5-4433-87C0-68B6B72699C7</string>
+	<key>DAMediaEjectable</key>
+	<true/>
+	<key>DAMediaKind</key>
+	<string>IOMedia</string>
+	<key>DAMediaLeaf</key>
+	<true/>
+	<key>DAMediaName</key>
+	<string>Basic data partition</string>
+	<key>DAMediaPath</key>
+	<string>IODeviceTree:/arm-io@10F00000/usb-drd1@2280000/usb-drd1-port-hs@01100000/PSSD T7@01100000/disk4s2</string>
+	<key>DAMediaRemovable</key>
+	<false/>
+	<key>DAMediaSize</key>
+	<integer>2000263577600</integer>
+	<key>DAMediaUUID</key>
+	<string>3C1E7A1B-7F0E-4E4B-9C83-0A5D2F7B1E64</string>
+	<key>DAMediaWhole</key>
+	<false/>
+	<key>DAMediaWritable</key>
+	<true/>
+	<key>DAVolumeKind</key>
+	<string>ntfs</string>
+	<key>DAVolumeMountable</key>
+	<true/>
+	<key>DAVolumeName</key>
+	<string>GAMES</string>
+	<key>DAVolumeNetwork</key>
+	<false/>
+	<key>DAVolumePath</key>
+	<string>/Volumes/GAMES</string>
+	<key>DAVolumeType</key>
+	<string>Windows NT File System (NTFS)</string>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+// The version for local builds. Releases are built by the shared Macloving release script, which
+// sets MARKETING_VERSION from the release tag and CURRENT_PROJECT_VERSION from macloving.app.
+// Never bump this in ordinary development.
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+
+// Sparkle: MaclovingKit sets the feed URL itself. The EdDSA public key is SUPublicEDKey in
+// Config/Info.plist; its private key is in the login keychain under account `crossmount`
+// (generate_keys --account crossmount). Never change it: shipped copies depend on it.
