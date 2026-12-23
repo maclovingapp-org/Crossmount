@@ -120,10 +120,10 @@ Pick the **Crossmount** scheme, choose your own team under Signing & Capabilitie
 
 ## More free Mac apps from Macloving
 
-- [BrowserPick](https://macloving.app/apps/browserpick): The right browser for every link.
-- [Clonewell](https://macloving.app/apps/clonewell): Keeps a complete, verified copy of your Mac on another disk, up to date on a schedule and simple to restore.
-- [Edgehop](https://macloving.app/apps/edgehop): Use one keyboard and mouse for your Mac and the PC beside it, moving the pointer across the shared screen edge.
-- [Farscreen](https://macloving.app/apps/farscreen): See and use your other Macs, Windows PCs and Linux computers from this Mac.
+- [BrowserPick](https://github.com/maclovingapp-org/BrowserPick): The right browser for every link.
+- [Clonewell](https://github.com/maclovingapp-org/Clonewell): Keeps a complete, verified copy of your Mac on another disk, up to date on a schedule and simple to restore.
+- [Edgehop](https://github.com/maclovingapp-org/Edgehop): Use one keyboard and mouse for your Mac and the PC beside it, moving the pointer across the shared screen edge.
+- [Farscreen](https://github.com/maclovingapp-org/Farscreen): See and use your other Macs, Windows PCs and Linux computers from this Mac.
 
 See [all apps](https://macloving.app/apps).
 
