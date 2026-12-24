@@ -29,10 +29,16 @@ public enum MountCommand {
             .trimmingCharacters(in: .whitespaces)
         while name.hasPrefix(".") { name.removeFirst() }
         if name.isEmpty { name = "Untitled" }
-        if name.count > 64 { name = String(name.prefix(64)).trimmingCharacters(in: .whitespaces) }
+        name = String(name.prefix(64))
+        // A folder name can hold 255 bytes, and one visible character can take many. Leaves room for " 2".
+        while name.utf8.count > 240 { name.removeLast() }
+        name = name.trimmingCharacters(in: .whitespaces)
+        if name.isEmpty { name = "Untitled" }
+        // The startup disk doesn't tell "USB" from "usb".
+        let taken = Set(taken.map { $0.lowercased() })
         var candidate = name
         var n = 2
-        while taken.contains(candidate) {
+        while taken.contains(candidate.lowercased()) {
             candidate = "\(name) \(n)"
             n += 1
         }

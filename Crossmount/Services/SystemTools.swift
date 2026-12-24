@@ -29,8 +29,17 @@ enum SystemTool {
                     continuation.resume(returning: ToolResult(status: -1, output: "", errorOutput: error.localizedDescription))
                     return
                 }
+                // Both pipes at once: read one after the other, a tool that fills the second would wait forever.
+                let errors = OSAllocatedUnfairLock(initialState: Data())
+                let group = DispatchGroup()
+                let errHandle = err.fileHandleForReading
+                DispatchQueue.global(qos: .userInitiated).async(group: group) {
+                    let data = errHandle.readDataToEndOfFile()
+                    errors.withLock { $0 = data }
+                }
                 let outData = out.fileHandleForReading.readDataToEndOfFile()
-                let errData = err.fileHandleForReading.readDataToEndOfFile()
+                group.wait()
+                let errData = errors.withLock { $0 }
                 process.waitUntilExit()
                 continuation.resume(returning: ToolResult(status: process.terminationStatus,
                                                           output: String(decoding: outData, as: UTF8.self),

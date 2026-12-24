@@ -24,12 +24,13 @@ configFiles:
 packages:
   CrossmountCore:
     path: Packages/CrossmountCore
-  # Local checkout (0.6.0), as the other Macloving apps of 13 Nov 2026 reference it: the private
-  # GitHub repository is not reachable from this Mac's GitHub account.
   MaclovingKit:
     url: https://github.com/maclovingapp-org/macloving-kit
     from: 1.0.0
-    group: Packages
+  # Only a minimum for MaclovingKit's own dependency: older versions have published security advisories.
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.11.1
 targets:
   Crossmount:
     type: application
@@ -48,6 +49,7 @@ targets:
         product: MaclovingKit
       - package: MaclovingKit
         product: MaclovingOnboarding
+      - package: Sparkle
       - target: CrossmountFS
         embed: true
         codeSign: true

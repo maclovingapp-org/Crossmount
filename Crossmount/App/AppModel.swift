@@ -22,7 +22,9 @@ final class AppModel {
     static let appGroupID = "group.com.macloving.crossmount"
 
     private(set) var volumes: [DiskVolume] = []
-    private(set) var statuses: [String: VolumeStatus] = [:]   // by BSD name
+    private(set) var statuses: [String: VolumeStatus] = [:]   // by BSD name, for attached disks only
+    /// Everything the module has written, including about disks that are gone.
+    private var writtenStatuses: [VolumeStatus] = []
     private(set) var busy: [String: String] = [:]              // BSD name -> what is happening
     private(set) var extensionState: ExtensionState = .unknown
     private(set) var healthReports: [String: HealthReport] = [:]
@@ -91,6 +93,7 @@ final class AppModel {
 
     private func refresh() {
         guard let monitor else { return }
+        statuses = VolumeStatus.current(writtenStatuses, attachedSince: monitor.attachedSince)
         let new = monitor.volumes(statuses: statuses)
         let appeared = Set(new.map(\.bsdName)).subtracting(volumes.map(\.bsdName))
         volumes = new
@@ -112,11 +115,8 @@ final class AppModel {
     private func reloadStatuses() {
         guard let folder = statusFolder else { return }
         let loaded = VolumeStatus.load(from: folder)
-        var byBSD: [String: VolumeStatus] = [:]
-        for status in loaded.statuses where (byBSD[status.bsdName]?.updated ?? .distantPast) < status.updated {
-            byBSD[status.bsdName] = status
-        }
-        statuses = byBSD
+        writtenStatuses = loaded.statuses
+        statuses = VolumeStatus.current(writtenStatuses, attachedSince: monitor?.attachedSince ?? [:])
         for file in loaded.damaged {
             // Set aside, never deleted silently.
             let aside = file.deletingPathExtension().appendingPathExtension("damaged")

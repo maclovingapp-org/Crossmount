@@ -11,6 +11,9 @@ private let log = Logger(subsystem: "com.macloving.crossmount", category: "disks
 final class DiskMonitor {
     private let session: DASession
     private var disks: [String: DADisk] = [:]
+    /// When each device appeared, so what the module wrote about an earlier disk of the same name is ignored.
+    private(set) var attachedSince: [String: Date] = [:]
+    private var started = Date()
     /// Called with the full list whenever anything changes.
     var onChange: (() -> Void)?
     /// Asked before macOS mounts a volume on its own. Return true to stop macOS (Crossmount
@@ -23,6 +26,7 @@ final class DiskMonitor {
     }
 
     func start() {
+        started = Date()
         DASessionSetDispatchQueue(session, .main)
         let context = Unmanaged.passUnretained(self).toOpaque()
         DARegisterDiskAppearedCallback(session, nil, { disk, context in
@@ -49,13 +53,27 @@ final class DiskMonitor {
     private func appeared(_ disk: DADisk) {
         guard let bsd = DADiskGetBSDName(disk).map({ String(cString: $0) }) else { return }
         disks[bsd] = disk
+        if attachedSince[bsd] == nil {
+            // Disk Arbitration reports the disks that were already there right after the start. They may have been
+            // mounted long before; anything since the Mac started can be about them.
+            let now = Date()
+            attachedSince[bsd] = now.timeIntervalSince(started) < 5 ? Self.bootTime : now
+        }
         onChange?()
     }
 
     private func disappeared(_ disk: DADisk) {
         guard let bsd = DADiskGetBSDName(disk).map({ String(cString: $0) }) else { return }
         disks.removeValue(forKey: bsd)
+        attachedSince.removeValue(forKey: bsd)
         onChange?()
+    }
+
+    private static var bootTime: Date {
+        var time = timeval()
+        var size = MemoryLayout<timeval>.size
+        guard sysctlbyname("kern.boottime", &time, &size, nil, 0) == 0 else { return .distantPast }
+        return Date(timeIntervalSince1970: Double(time.tv_sec))
     }
 
     private func approveMount(_ disk: DADisk) -> Bool {

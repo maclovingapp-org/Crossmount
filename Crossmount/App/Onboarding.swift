@@ -18,7 +18,7 @@ enum Onboarding {
                 OnboardingItem(symbol: "externaldrive", title: "Plug in and use it",
                                detail: "Copy, rename and delete files on the disk from any app."),
                 OnboardingItem(symbol: "lock", title: "Careful with disks that need attention",
-                               detail: "A disk Windows left hibernated, or one that needs a check, opens read-only with a note on what to do."),
+                               detail: "A hibernated disk, or one that needs a check, opens read-only with advice."),
                 OnboardingItem(symbol: "eject", title: "Eject waits for every write",
                                detail: "So the disk is ready for Windows or Linux when you unplug it."),
             ])
@@ -50,7 +50,7 @@ enum Onboarding {
             ])
         OnboardingPage.done(
             title: "Plug in a disk",
-            message: "Crossmount's mark is in the menu bar. When macOS opens a Windows disk read-only, choose Mount Read-Write there or in the Disks window.",
+            message: "Crossmount's icon is in the menu bar. When macOS opens a Windows disk read-only, choose Mount Read-Write there or in the Disks window.",
             items: [],
             finishTitle: "Show Disks")
     }

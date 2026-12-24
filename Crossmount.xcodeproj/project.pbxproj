@@ -23,6 +23,7 @@
 		AB0C64D4744B8282D687EA1C /* Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93779D5647CFA2D10D1598AB /* Support.swift */; };
 		BC6B8913FBD101B3E063AA5B /* CrossmountCore in Frameworks */ = {isa = PBXBuildFile; productRef = 11D37840A981A23C12B64AF3 /* CrossmountCore */; };
 		CB77F4B92AB7EF9D567F0C01 /* CrossmountFileSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2941472ED2707A4D522E952F /* CrossmountFileSystem.swift */; };
+		D3C89962540410E65B75149B /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 4C14D4B61867E43D2213C768 /* Sparkle */; };
 		DF94C6BD6246CD428FF76A0F /* BlockDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF6D83240A86BDADB24F0CC /* BlockDevice.swift */; };
 		DFCDAAF4D9C6A28721E6C8ED /* SnapshotWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39F91FC87F98FE7C8852D1A /* SnapshotWriter.swift */; };
 		E0B52F28EBD89E7FFFE8E9D9 /* HealthReportSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF981A4A49F609B5C1856976 /* HealthReportSheet.swift */; };
@@ -91,6 +92,7 @@
 				BC6B8913FBD101B3E063AA5B /* CrossmountCore in Frameworks */,
 				195DE2D36E6887FE1D0D94AC /* MaclovingKit in Frameworks */,
 				F30990FB80A25AA9B24ED291 /* MaclovingOnboarding in Frameworks */,
+				D3C89962540410E65B75149B /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -254,6 +256,7 @@
 				11D37840A981A23C12B64AF3 /* CrossmountCore */,
 				992229518D0D4E99E4C2877E /* MaclovingKit */,
 				144682DD5EC0966EBB725796 /* MaclovingOnboarding */,
+				4C14D4B61867E43D2213C768 /* Sparkle */,
 			);
 			productName = Crossmount;
 			productReference = D7984FF8E0C0190C875ABEC4 /* Crossmount.app */;
@@ -288,11 +291,9 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					1413E6E29B8D2F3B0DAD60E9 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					657C1D58F378CE9C71ECA3BC = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -307,7 +308,8 @@
 			mainGroup = 741ACF64ADCB7625E6D3D346;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				AF057627650E62248D7B73D0 /* XCRemoteSwiftPackageReference "macloving-kit" */,
+				703DEAAFDFC8367D85741592 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+				EA64D57464E7B2E6C22B640D /* XCRemoteSwiftPackageReference "Sparkle" */,
 				908BF5ADA261B7F1D3D598BB /* XCLocalSwiftPackageReference "Packages/CrossmountCore" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -632,12 +634,20 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		AF057627650E62248D7B73D0 /* XCRemoteSwiftPackageReference "macloving-kit" */ = {
+		703DEAAFDFC8367D85741592 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.0.0;
+			};
+		};
+		EA64D57464E7B2E6C22B640D /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.11.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -649,12 +659,17 @@
 		};
 		144682DD5EC0966EBB725796 /* MaclovingOnboarding */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AF057627650E62248D7B73D0 /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = 703DEAAFDFC8367D85741592 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingOnboarding;
+		};
+		4C14D4B61867E43D2213C768 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = EA64D57464E7B2E6C22B640D /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 		992229518D0D4E99E4C2877E /* MaclovingKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AF057627650E62248D7B73D0 /* XCRemoteSwiftPackageReference "macloving-kit" */;
+			package = 703DEAAFDFC8367D85741592 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
 			productName = MaclovingKit;
 		};
 /* End XCSwiftPackageProductDependency section */

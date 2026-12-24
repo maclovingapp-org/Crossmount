@@ -245,4 +245,38 @@ struct MountCommandTests {
         #expect(MountCommand.mountPointName(for: "Disk", taken: ["Disk", "Disk 2"]) == "Disk 3")
         #expect(MountCommand.mountPointName(for: String(repeating: "x", count: 100), taken: []).count == 64)
     }
+
+    @Test func mountPointNamesFitTheStartupDisk() {
+        // One visible character can take 25 bytes; a folder name holds 255.
+        let family = String(repeating: "\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}", count: 60)
+        let name = MountCommand.mountPointName(for: family, taken: [])
+        #expect(!name.isEmpty && name.utf8.count <= 240)
+        // Names that differ only by case are the same folder there.
+        #expect(MountCommand.mountPointName(for: "usb", taken: ["USB", "Usb 2"]) == "usb 3")
+        #expect(MountCommand.mountPointName(for: "../../etc", taken: []) == "-..-etc")
+    }
+}
+
+@Suite("Status files and reused device names")
+struct StatusIdentityTests {
+    private func status(_ key: String, _ bsd: String, format: String, at time: Double, mounted: Bool = true) -> VolumeStatus {
+        VolumeStatus(key: key, bsdName: bsd, format: format, issues: [], canMount: true, canWrite: true, mounted: mounted,
+                     readOnly: false, updated: Date(timeIntervalSince1970: time))
+    }
+
+    @Test func aNewDiskDoesNotInheritTheLastOnesStatus() throws {
+        let written = [status("ext-OLD", "disk4s2", format: "ext4", at: 100), status("ntfs-B", "disk5s1", format: "NTFS", at: 300),
+                       status("ntfs-A", "disk5s1", format: "NTFS", at: 200), status("ext-GONE", "disk9s1", format: "ext4", at: 900)]
+        // disk4s2 is another disk since 150; disk5s1 has been there since 50; disk9s1 is not attached.
+        let attached = ["disk4s2": Date(timeIntervalSince1970: 150), "disk5s1": Date(timeIntervalSince1970: 50)]
+        let current = VolumeStatus.current(written, attachedSince: attached)
+        #expect(current.mapValues(\.key) == ["disk5s1": "ntfs-B"])
+        // With the stale status, this NTFS disk mounted by macOS was shown as ext4, mounted by Crossmount.
+        let volume = try #require(DiskDescription.volume(from: try fixture("ntfs-macos-mounted"), mountReadOnly: { _ in true },
+                                                         status: current["disk4s2"]))
+        #expect(volume.format == .ntfs && volume.state.owner == .macOS)
+        // Once the module has written about the disk that is there now, that counts.
+        let now = VolumeStatus.current(written + [status("ntfs-NEW", "disk4s2", format: "NTFS", at: 160)], attachedSince: attached)
+        #expect(now["disk4s2"]?.key == "ntfs-NEW")
+    }
 }

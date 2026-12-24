@@ -95,6 +95,22 @@ public struct VolumeStatus: Sendable, Equatable, Codable {
     }
 }
 
+extension VolumeStatus {
+    /// The newest status of each attached device, by BSD name, leaving out what was written about an earlier disk.
+    /// macOS hands names like "disk4s1" to one disk after another, and status files outlive the disk: without
+    /// this, a disk would inherit the previous one's format, warnings and remembered read-write choice.
+    /// - Parameter attachedSince: when each attached device appeared.
+    public static func current(_ statuses: [VolumeStatus], attachedSince: [String: Date]) -> [String: VolumeStatus] {
+        var result: [String: VolumeStatus] = [:]
+        for status in statuses {
+            guard let since = attachedSince[status.bsdName], status.updated >= since,
+                  (result[status.bsdName]?.updated ?? .distantPast) < status.updated else { continue }
+            result[status.bsdName] = status
+        }
+        return result
+    }
+}
+
 /// The module's reasons a volume is not safe to write. Bit values match `CMFS_ISSUE_*` in the
 /// module's `cmfs.h`.
 public struct SafetyIssues: OptionSet, Sendable, Hashable, Codable {

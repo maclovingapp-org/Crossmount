@@ -20,7 +20,7 @@ is `FSModule/LICENSE-AUDIT.txt` (149 files).
 
 | Library | Version | Files | Result |
 |---|---|---|---|
-| ntfs-3g (libntfs-3g + a few ntfsprogs files for test tools) | tuxera/ntfs-3g tag 2022.10.3 (`78414d9`) | 81 with headers: GPL-2.0-or-later. 7 without a header (`realpath.c/.h`, ntfsprogs `attrdef.*`, `boot.h`, `sd.*`): covered by the project's `COPYING` (GPL-2.0). `COPYING.LIB` (LGPL) applies only to the FUSE parts, which are not vendored. | Fits: GPL extension |
+| ntfs-3g (libntfs-3g + a few ntfsprogs files for test tools) | tuxera/ntfs-3g tag 2026.12.17 (`54f904c`) | 81 with headers: GPL-2.0-or-later. 7 without a header (`realpath.c/.h`, ntfsprogs `attrdef.*`, `boot.h`, `sd.*`): covered by the project's `COPYING` (GPL-2.0). `COPYING.LIB` (LGPL) applies only to the FUSE parts, which are not vendored. | Fits: GPL extension |
 | lwext4 | gkostka/lwext4 master `58bcf89` (22 Sep 2022) | 47 BSD-3-Clause, the rest GPL-2.0-or-later (`ext4_xattr.c`, `ext4_extent.c` and headers); project `LICENSE` is GPL-2.0 with "files with their own statement keep it". Crossmount's additions are GPL-2.0-or-later. | Fits: GPL extension (BSD is GPL-compatible) |
 | Crossmount core and extension code | `FSModule/Core`, `Extension`, `Tools`, `Tests` | GPL-2.0-or-later (own) | Fits |
 
