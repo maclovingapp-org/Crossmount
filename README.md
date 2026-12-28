@@ -96,7 +96,7 @@ No. Crossmount uses the file system extension support built into macOS. You turn
 
 ### Where is the source code of the file system extension?
 
-Crossmount's file system extension is free software under the GNU General Public License, version 2 or later, built on ntfs-3g and lwext4. Its source code is at https://github.com/maclovingapp-org/crossmount-fsmodule. The rest of the app is closed source.
+Crossmount's file system extension is free software under the GNU General Public License, version 2 or later, built on ntfs-3g and lwext4. Its source code is at https://github.com/maclovingapp-org/crossmount-fsmodule. The rest of the app is open source too, under GPL-3.0, in this repository.
 
 ## Build from source
 
